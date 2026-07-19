@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Моё Личное Облако</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 80px auto; padding: 20px; background: #f9f9f9; color: #333; }
+        form { background: white; padding: 20px; border-radius: 4px; border: 1px solid #ddd; display: flex; flex-direction: column; gap: 10px; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 3px; }
+        button { cursor: pointer; padding: 8px 10px; background: #007acc; color: white; border: none; border-radius: 3px; }
+        button:hover { background: #005999; }
+        .error { color: #c00; }
+    </style>
+</head>
+<body>
+    <h1>☁️ Вход</h1>
+    <form id="login-form">
+        <input type="text" name="username" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+    </form>
+    <p id="error" class="error"></p>
+    <p>Нет аккаунта? <a href="/register.html">Зарегистрироваться</a></p>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const res = await fetch('/login', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            });
+            if (res.redirected) {
+                window.location.href = res.url;
+            } else {
+                document.getElementById('error').textContent = await res.text();
+            }
+        });
+    </script>
+</body>
+</html>
