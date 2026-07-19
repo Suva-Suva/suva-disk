@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моё Личное Облако</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f9f9f9; color: #333; }
+        .file-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #ddd; background: white; margin-bottom: 5px; border-radius: 4px; }
+        button, input[type="submit"] { cursor: pointer; padding: 5px 10px; background: #007acc; color: white; border: none; border-radius: 3px; }
+        button:hover, input[type="submit"]:hover { background: #005999; }
+        form { background: white; padding: 15px; border-radius: 4px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>☁️ My Personal Cloud</h1>
+    
+    <h3>Загрузить файл в облако:</h3>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <input type="submit" value="Загрузить">
+    </form>
+
+    <h3>Файлы на сервере:</h3>
+    <div id="file-list">Загрузка списка...</div>
+
+    <script>
+        // Запрашиваем у бэкенда список файлов
+        fetch('/files')
+            .then(res => res.json())
+            .then(files => {
+                const listDiv = document.getElementById('file-list');
+                listDiv.innerHTML = '';
+                if(files.length === 0) {
+                    listDiv.innerHTML = 'Облако пусто. Загрузи свой первый файл!';
+                    return;
+                }
+                
+                files.forEach(file => {
+                    listDiv.innerHTML += `
+                        <div class="file-item">
+                            <span>${file}</span>
+                            <a href="/download/${encodeURIComponent(file)}"><button>Скачать</button></a>
+                        </div>`;
+                });
+            })
+            .catch(err => {
+                document.getElementById('file-list').innerHTML = 'Ошибка загрузки файлов.';
+            });
+    </script>
+</body>
+</html>

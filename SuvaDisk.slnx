@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SuvaDisk.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
